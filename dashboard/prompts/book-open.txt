@@ -1,4 +1,7 @@
-Create a book-open page transition for a catalogue whose items are presented as book covers on a shelf. This independently written recreation brief is part of Frontend Frames. Source: the author's own Bound Ledger archive, https://bound-ledger.vercel.app.
+ANIMATION: Book-Open Transition
+TYPE: Page transition — a 3D book-cover swing between a catalogue shelf and an item page
+
+Create a book-open page transition for a catalogue whose items are presented as book covers on a shelf.
 
 
 Each catalogue item is a book with a poster cover. When a visitor selects an item, do not navigate immediately: first show the selected cover large, as a poster, with the item's artwork centred on its face. The cover is never blank — if an item has no artwork, its face carries a typographic monogram cover instead.

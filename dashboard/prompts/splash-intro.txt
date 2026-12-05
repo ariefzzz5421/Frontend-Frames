@@ -1,4 +1,7 @@
-Create a short video splash intro that plays as a personal site's opening moment. This independently written recreation brief is part of Frontend Frames. Source: the author's own site, https://ariefz.xyz.
+ANIMATION: Splash Intro
+TYPE: Splash intro — a short brand video that opens the site
+
+Create a short video splash intro that plays as a site's opening moment.
 
 
 Prepare a short, silent brand video: a square logo mark animating in — drawing, folding, or assembling itself — in roughly two seconds, on a background that matches the site's own opening background so the handoff is invisible. Export it as a compact MP4 (with a WebM twin if available), muted and small enough to start instantly; also export a poster frame of the finished mark.

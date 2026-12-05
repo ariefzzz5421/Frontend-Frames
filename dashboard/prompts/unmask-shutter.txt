@@ -1,4 +1,7 @@
-Create a full-screen opening splash called the Unmask Shutter for a storefront or portfolio site. This independently written recreation brief is part of Frontend Frames. Source: the author's own Godhong Teles storefront, https://godhongg-teles.vercel.app.
+ANIMATION: Unmask Shutter
+TYPE: Splash reveal — a full-screen five-panel shutter that unmasks the page
+
+Create a full-screen opening splash called the Unmask Shutter for a storefront or portfolio site.
 
 
 Cover the whole viewport with five equal vertical panels in the brand's darkest solid tone, layered above everything else. In the centre of the closed shutter, show the brand's custom SVG mark above its name, set bold with tight tracking. Behind the panels, the real page is already rendered and ready; the shutter is a reveal, not a loading screen, so it must never wait on data.
@@ -10,7 +13,7 @@ After a short hold of roughly 900 milliseconds, fade the brand out on its own ke
 Ship a static twin of the closed shutter — the same panels and brand, as plain HTML and CSS — so the very first paint is already covered before any JavaScript loads. When the live shutter component mounts in its closed state, remove the twin after it has painted; if the live component already presented the brand, it must not replay its fade-in. Lock body scroll while the shutter plays and restore it afterwards.
 
 
-Play the shutter once per browser session only: set a sessionStorage flag (for example "marketplace_shutter_seen") when it runs, and skip it entirely on later page views in the same session. Skip it immediately, with no animation, when the visitor prefers reduced motion. The shutter layer is pointer-events: none throughout, so it can never trap clicks.
+Play the shutter once per browser session only: set a sessionStorage flag (for example "shutter_seen") when it runs, and skip it entirely on later page views in the same session. Skip it immediately, with no animation, when the visitor prefers reduced motion. The shutter layer is pointer-events: none throughout, so it can never trap clicks.
 
 
 Use semantic HTML, CSS custom properties for the brand tones, and a small vanilla JavaScript or framework component for the timing. Acceptance checks: no flash of the uncovered page on a cold load, the brand never lingers and snaps away, the panels never leave gaps at the screen edges mid-animation, nothing underneath shifts or rescales during the reveal, and a second page view in the same session shows no shutter at all.
