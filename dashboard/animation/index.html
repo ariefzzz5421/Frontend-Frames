@@ -53,6 +53,17 @@
           <a class="nav-item" href="https://github.com/ariefzzz5421/Frontend-Frames" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8.5 8-4 4 4 4M15.5 8l4 4-4 4"/></svg><span class="nav-name">Repository</span></a>
           <a class="nav-item" href="https://ariefz.xyz/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.3 3.6 5.2 3.6 8.5s-1.2 6.2-3.6 8.5c-2.4-2.3-3.6-5.2-3.6-8.5s1.2-6.2 3.6-8.5Z"/></svg><span class="nav-name">ariefz.xyz</span></a>
         </div>
+              <div class="nav-group">
+          <p class="nav-label micro">Languages</p>
+          <div class="lang-list">
+            <button type="button" class="lang-item is-active" data-lang="en"><img class="lang-flag" src="https://flagcdn.com/w80/us.png" alt="" onerror="this.style.display='none'" width="24" height="18" loading="lazy"><span class="lang-text"><span class="lang-name">English</span><span class="lang-preview">Eight worlds to open, move through, and learn from.</span></span></button>
+            <button type="button" class="lang-item" data-lang="id"><img class="lang-flag" src="https://flagcdn.com/w80/id.png" alt="" onerror="this.style.display='none'" width="24" height="18" loading="lazy"><span class="lang-text"><span class="lang-name">Bahasa Indonesia</span><span class="lang-preview">Delapan dunia untuk dibuka, dijelajahi, dan dipelajari.</span></span></button>
+            <button type="button" class="lang-item" data-lang="ja"><img class="lang-flag" src="https://flagcdn.com/w80/jp.png" alt="" onerror="this.style.display='none'" width="24" height="18" loading="lazy"><span class="lang-text"><span class="lang-name">日本語</span><span class="lang-preview">開いて、巡って、学べる、8つの世界。</span></span></button>
+            <button type="button" class="lang-item" data-lang="ko"><img class="lang-flag" src="https://flagcdn.com/w80/kr.png" alt="" onerror="this.style.display='none'" width="24" height="18" loading="lazy"><span class="lang-text"><span class="lang-name">한국어</span><span class="lang-preview">열고, 거닐고, 배울 수 있는 여덟 개의 세계.</span></span></button>
+            <button type="button" class="lang-item" data-lang="zh"><img class="lang-flag" src="https://flagcdn.com/w80/cn.png" alt="" onerror="this.style.display='none'" width="24" height="18" loading="lazy"><span class="lang-text"><span class="lang-name">中文</span><span class="lang-preview">八个世界，等你开启、漫游与探索。</span></span></button>
+            <button type="button" class="lang-item" data-lang="es"><img class="lang-flag" src="https://flagcdn.com/w80/es.png" alt="" onerror="this.style.display='none'" width="24" height="18" loading="lazy"><span class="lang-text"><span class="lang-name">Español</span><span class="lang-preview">Ocho mundos para abrir, recorrer y aprender.</span></span></button>
+          </div>
+        </div>
       </nav>
       <div class="sidebar-foot">
         <div class="theme-switch" role="group" aria-label="Color theme"><button type="button" data-theme-choice="light" aria-label="Light mode" title="Light mode" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg></button><button type="button" data-theme-choice="dark" aria-label="Dark mode" title="Dark mode" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.7 14.1A8.7 8.7 0 0 1 9.9 3.3 8.8 8.8 0 1 0 20.7 14.1Z"/></svg></button></div>
@@ -68,7 +79,6 @@
           <svg class="brand-mark" viewBox="0 0 36 36" aria-hidden="true"><rect class="frame-back" x="3" y="3" width="21" height="21" rx="1"/><rect class="frame-front" x="12" y="12" width="21" height="21" rx="1"/><rect class="frame-dot" x="15.5" y="15.5" width="5" height="5"/></svg>
           <span class="brand-name">Frontend Frames<span>Interface magazine</span></span>
         </a>
-        <button class="icon-btn" type="button" id="theme-toggle-top" aria-label="Toggle color theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.7 14.1A8.7 8.7 0 0 1 9.9 3.3 8.8 8.8 0 1 0 20.7 14.1Z"/></svg></button>
       </div>
 
       <header class="shell" id="top">
@@ -97,7 +107,7 @@
                 <li>Fade the brand out on its own short keyframe as the panels start moving, so it never lingers and snaps away.</li>
                 <li>Ship a static twin of the closed shutter in the HTML so the first paint is already covered; remove it once the live shutter has painted.</li>
                 <li>Lock it to once per session with sessionStorage, hold scroll while it plays, and skip it entirely for prefers-reduced-motion.</li>
-              </ol>
+              </ol><div class="anim-insight"><p><span class="insight-label micro">AI Summary</span>A five-panel shutter covers the page on load, holds the brand, then unmasks in stagger — a static boot twin kills the first-paint flash, and a session flag shows it once.</p><p><span class="insight-label micro">Best use case</span>Storefronts and brand sites that want a cinematic first impression without punishing repeat visits.</p></div>
               <div class="anim-actions"><button class="prompt-action" type="button" data-prompt="../prompts/unmask-shutter.txt" data-title="Unmask Shutter" data-number="A1">View & copy brief ↗</button></div>
             </div>
           </article>
@@ -114,7 +124,7 @@
                 <li>On the destination page, mount a matching cover layer already held at the swing's end angle.</li>
                 <li>Settle that cover from the held angle down onto the content over ~480 ms, then remove it — two pages read as one physical book.</li>
                 <li>Animate transform only, and fall back to a plain navigation for prefers-reduced-motion.</li>
-              </ol>
+              </ol><div class="anim-insight"><p><span class="insight-label micro">AI Summary</span>A poster cover swings open in 3D, navigation fires mid-swing, and the next page's cover settles from the same angle — two pages read as one physical book.</p><p><span class="insight-label micro">Best use case</span>Catalogues, reports, and archives where moving between items should feel like turning pages.</p></div>
               <div class="anim-actions"><button class="prompt-action" type="button" data-prompt="../prompts/book-open.txt" data-title="Book-Open Transition" data-number="A2">View & copy brief ↗</button></div>
             </div>
           </article>
@@ -131,7 +141,7 @@
                 <li>Make it skippable: a click, tap, or key press dismisses it at once.</li>
                 <li>Show it once per session with sessionStorage; returning visitors land on the page directly.</li>
                 <li>Respect prefers-reduced-motion and slow connections — fall back to the static mark, or skip the splash.</li>
-              </ol>
+              </ol><div class="anim-insight"><p><span class="insight-label micro">AI Summary</span>A two-second brand video plays full-screen as the site opens, then fades into the homepage — skippable, and shown once per session.</p><p><span class="insight-label micro">Best use case</span>Personal brands and portfolios that already have a strong animated logo mark.</p></div>
               <div class="anim-actions"><button class="prompt-action" type="button" data-prompt="../prompts/splash-intro.txt" data-title="Splash Intro" data-number="A3">View & copy brief ↗</button></div>
             </div>
           </article>
@@ -160,10 +170,21 @@
       backdrop?.addEventListener('click', () => setOpen(false));
       document.addEventListener('keydown', event => { if (event.key === 'Escape') setOpen(false); });
       document.querySelectorAll('.sidebar a').forEach(link => link.addEventListener('click', () => setOpen(false)));
-      document.getElementById('theme-toggle-top')?.addEventListener('click', () => {
-        const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-        document.querySelector('[data-theme-choice="' + next + '"]')?.click();
-      });
+    })();
+  </script>
+  <script>
+    (() => {
+      'use strict';
+      const langKey = 'frontend-frames.lang';
+      const langItems = [...document.querySelectorAll('.lang-item')];
+      function setLang(code) {
+        langItems.forEach(item => item.classList.toggle('is-active', item.dataset.lang === code));
+        try { localStorage.setItem(langKey, code); } catch {}
+      }
+      let saved = null;
+      try { saved = localStorage.getItem(langKey); } catch {}
+      if (saved && langItems.some(item => item.dataset.lang === saved)) setLang(saved);
+      langItems.forEach(item => item.addEventListener('click', () => setLang(item.dataset.lang)));
     })();
   </script>
 </body>

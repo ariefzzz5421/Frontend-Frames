@@ -95,9 +95,26 @@ main.shell{flex:1}
 .filter{min-height:38px;padding:0 16px;border:1px solid var(--color-rule-strong);border-radius:999px;background:transparent;color:var(--color-ink);font-family:var(--font-mono);font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;transition:background .2s,color .2s}
 .filter:hover,.filter[aria-pressed=true]{background:var(--color-ink);color:var(--color-sheet)}
 
+/* ————— AI insight ————— */
+.story-insight{display:flex;flex-direction:column;gap:9px;width:100%;border-left:2px solid var(--color-accent);padding-left:14px}
+.story-insight p{margin:0;font-size:.9rem;line-height:1.5;color:var(--color-muted);max-width:58ch}
+.insight-label{display:block;color:var(--color-accent);margin-bottom:2px}
+
+/* ————— Languages ————— */
+.lang-list{display:flex;flex-direction:column;gap:2px}
+.lang-item{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;padding:8px 10px;border:0;border-left:2px solid transparent;border-radius:0 4px 4px 0;background:transparent;color:var(--color-ink);cursor:pointer;transition:background .2s}
+.lang-item:hover{background:var(--color-sheet)}
+.lang-item.is-active{border-left-color:var(--color-accent);background:var(--color-sheet)}
+.lang-flag{width:24px;height:18px;object-fit:cover;border-radius:3px;box-shadow:0 0 0 1px var(--color-rule);flex:none;margin-top:2px;transition:transform .2s}
+.lang-item:hover .lang-flag{transform:scale(1.12)}
+.lang-text{display:flex;flex-direction:column;gap:1px;min-width:0}
+.lang-name{font-weight:600;font-size:.9rem;line-height:1.25}
+.lang-item.is-active .lang-name{color:var(--color-accent)}
+.lang-preview{font-size:.76rem;line-height:1.35;color:var(--color-muted)}
+
 /* ————— Stories · precision grid ————— */
 .stories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-2xl) var(--space-lg);align-items:stretch}
-.story{display:flex;flex-direction:column;min-width:0;min-height:0;border-top:1px solid var(--color-rule-strong);padding-top:var(--space-md)}
+.story{display:flex;flex-direction:column;min-width:0;min-height:0;border-top:2px solid var(--color-rule-strong);padding-top:var(--space-md)}
 .story[hidden]{display:none!important}
 .story--lead{grid-column:1/-1}
 .story--wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.18fr) minmax(280px,.82fr);column-gap:clamp(24px,4vw,72px)}
@@ -118,10 +135,12 @@ main.shell{flex:1}
 .story--lead h3{font-size:clamp(3.1rem,4.6vw,5.4rem)}
 .story--wide h3{font-size:clamp(3rem,4.6vw,5.4rem)}
 .story-summary{max-width:43ch;font-size:clamp(.95rem,1.25vw,1.08rem);line-height:1.45;margin:0;color:var(--color-muted)}
-.story-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px 25px;margin-top:auto;padding-top:18px}
-.story-actions a,.story-actions button{min-height:40px;display:inline-flex;align-items:center;border:0;background:none;padding:0;border-bottom:1px solid currentColor;color:var(--color-ink);font-size:.77rem;font-weight:600;letter-spacing:.11em;text-transform:uppercase;white-space:nowrap}
-.story-actions a:hover,.story-actions button:hover{color:var(--color-accent)}
-.story-actions .prompt-action{color:var(--color-accent)}
+.story-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:18px;width:100%}
+.story-actions a,.story-actions button{min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:0 18px;border:1.5px solid var(--color-rule-strong);background:transparent;color:var(--color-ink);font-family:var(--font-mono);font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.story-actions a{background:var(--color-ink);border-color:var(--color-ink);color:var(--color-paper)}
+.story-actions a:hover{background:var(--color-accent);border-color:var(--color-accent);color:var(--color-on-accent)}
+.story-actions .prompt-action{color:var(--color-accent);border-color:var(--color-accent)}
+.story-actions .prompt-action:hover{background:var(--color-accent);color:var(--color-on-accent)}
 
 /* ————— Colophon + footer ————— */
 .colophon{margin-top:clamp(70px,9vw,140px);padding:26px 0 clamp(64px,7vw,110px);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1fr);gap:clamp(30px,6vw,100px);border-top:4px double var(--color-rule-strong)}
