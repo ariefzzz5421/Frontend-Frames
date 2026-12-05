@@ -51,7 +51,7 @@
   <button class="menu" id="menu" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="menu-panel"><span></span><span></span><span></span></button>
   <nav class="menu-panel" id="menu-panel" aria-label="Page navigation" hidden><a href="../../">Frontend Frames ↗</a><a href="#cadet" id="about-link">About the cadet</a></nav>
   <header class="copy" id="cadet"><span class="eyebrow">CADET</span><h1>SKYRANGER</h1><p class="subtitle">Past the Stars and Further</p></header>
-  <span class="caption left">3D Interaction</span><span class="caption right"><a href="../../">← Frontend Frames</a></span>
+  <span class="caption left">3D Interaction</span>
   <span class="cursor-dot" id="dot" aria-hidden="true"></span><span class="cursor-ring" id="ring" aria-hidden="true"></span>
   <script>
     (()=>{
@@ -71,5 +71,7 @@
       if(!reduced.matches){const a=(el,from,to,delay,duration=850)=>el.animate([{opacity:0,transform:from},{opacity:1,transform:to}],{duration,delay,easing:'cubic-bezier(.2,.8,.2,1)',fill:'both'});a(document.querySelector('.brand'),'translateY(-20px)','translateY(0)',0);a(menu,'translateY(-20px)','translateY(0)',80);a(document.querySelector('.eyebrow'),'translateY(20px)','translateY(0)',150);a(document.querySelector('h1'),'translateY(35px) scale(.97)','translateY(0) scale(1)',280,1100);a(document.querySelector('.subtitle'),'translateY(18px)','translateY(0)',700);a(push,'translateY(25px) scale(.7)','translateY(0) scale(1)',1000)}
     })();
   </script>
+<div class="ff-backbar"><a class="ff-backbtn" href="../../">← Frontend Frames</a></div>
+<style>.ff-backbar{position:fixed;left:0;right:0;bottom:0;z-index:9999;display:flex;justify-content:center;padding:12px 16px;background:#101013}.ff-backbtn{display:inline-flex;align-items:center;min-height:40px;padding:0 18px;border:1.5px solid rgba(255,255,255,.42);color:#f2f0ea;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;transition:background .2s,color .2s,border-color .2s}.ff-backbtn:hover{background:#f2f0ea;color:#101013;border-color:#f2f0ea}</style>
 </body>
 </html>

@@ -112,7 +112,7 @@
 </head>
 <body>
   <header class="topbar">
-    <a class="back box lbl" href="../../" aria-label="Back to Frontend Frames collection">BACK / 戻る</a>
+    <span aria-hidden="true"></span>
     <div class="logo" aria-label="Leon Vasari"><span class="han" lang="zh">莱昂·瓦萨里</span><span class="latin">LEON VASARI</span></div>
     <span class="career lbl">CAREER 1958年〜1989年</span>
   </header>
@@ -412,5 +412,7 @@
     addEventListener('resize',measure);measure();setActive(5,1,true);requestAnimationFrame(frame);
   })();
   </script>
+<div class="ff-backbar"><a class="ff-backbtn" href="../../">← Frontend Frames</a></div>
+<style>.ff-backbar{position:fixed;left:0;right:0;bottom:0;z-index:9999;display:flex;justify-content:center;padding:12px 16px;background:#101013}.ff-backbtn{display:inline-flex;align-items:center;min-height:40px;padding:0 18px;border:1.5px solid rgba(255,255,255,.42);color:#f2f0ea;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;transition:background .2s,color .2s,border-color .2s}.ff-backbtn:hover{background:#f2f0ea;color:#101013;border-color:#f2f0ea}</style>
 </body>
 </html>
