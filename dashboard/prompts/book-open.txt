@@ -1,0 +1,16 @@
+Create a book-open page transition for a catalogue whose items are presented as book covers on a shelf. This independently written recreation brief is part of Frontend Frames. Source: the author's own Bound Ledger archive, https://bound-ledger.vercel.app.
+
+
+Each catalogue item is a book with a poster cover. When a visitor selects an item, do not navigate immediately: first show the selected cover large, as a poster, with the item's artwork centred on its face. The cover is never blank — if an item has no artwork, its face carries a typographic monogram cover instead.
+
+
+Swing the poster open in 3D, like the cover of a physical book: put perspective on the stage, set transform-origin to the cover's left edge, and animate rotateY from flat to a deep open angle over about 620 milliseconds with an ease-out curve. Fire the actual navigation mid-swing, at roughly 300 milliseconds, while the moving cover still hides the page swap happening underneath.
+
+
+On the destination page, mount a matching cover layer that starts already held at the swing's end angle, so the motion appears continuous across the navigation. Settle that layer from the held angle down onto the content over about 480 milliseconds, then remove it and return focus to the page. The two pages should read as one physical book: cover opens on the shelf, and the same cover finishes opening onto the item's own page.
+
+
+Animate transform only, keep the cover layer pointer-events: none once it starts settling, and make sure the underlying page is fully rendered before the settle begins so nothing pops in late. For visitors who prefer reduced motion, skip the swing and settle entirely and perform a plain navigation. Keyboard and screen-reader users must never be trapped by the transition: the destination page keeps its normal heading order and focus behaviour.
+
+
+Use semantic HTML, CSS custom properties, and a small vanilla JavaScript or framework component to coordinate the two halves. Acceptance checks: the cover is never blank, navigation fires mid-swing rather than after it, the destination cover starts at the same angle the shelf cover reached, there is no visible flash of the unstyled destination page, and the whole sequence completes in about 1.1 seconds.

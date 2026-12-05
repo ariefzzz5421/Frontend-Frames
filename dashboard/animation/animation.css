@@ -1,0 +1,31 @@
+/* Animation · motion studies · page-specific styles (shell comes from magazine.css) */
+.page-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(270px,.42fr);gap:32px;align-items:end;padding:clamp(36px,3.5vw,56px) 0 24px;border-bottom:1px solid var(--color-rule-strong)}
+.page-head .section-no{color:var(--color-accent);margin:0 0 12px}
+.page-head h1{font-size:clamp(2.6rem,4vw,4.4rem);line-height:.95;margin:0}
+.page-head p:last-child{font-size:clamp(.95rem,1.3vw,1.1rem);line-height:1.45;color:var(--color-muted);margin:0 0 4px}
+
+.anim-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:var(--space-xl) var(--space-lg);align-items:stretch;padding:28px 0 clamp(64px,7vw,110px)}
+.anim-card{display:flex;flex-direction:column;min-width:0;min-height:0;border-top:1px solid var(--color-rule-strong);padding-top:var(--space-md)}
+.anim-media{aspect-ratio:16/9;overflow:hidden;background:oklch(14% 0.01 60);border:1px solid var(--color-rule);box-shadow:8px 8px 0 var(--color-rule)}
+.anim-media video{width:100%;height:100%;object-fit:cover}
+.anim-body{flex:1;display:flex;flex-direction:column;align-items:flex-start;gap:14px;min-width:0;padding-top:20px}
+.anim-head{display:flex;align-items:baseline;gap:12px;min-width:0}
+.anim-no{color:var(--color-accent)}
+.anim-head h2{font-size:clamp(1.6rem,2.2vw,2.2rem);line-height:1;margin:0;overflow-wrap:anywhere}
+.anim-source{margin:0;color:var(--color-muted)}
+.anim-source a{color:var(--color-accent)}
+.anim-source a:hover{text-decoration:underline;text-underline-offset:3px}
+.guide{list-style:none;counter-reset:step;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.guide li{counter-increment:step;position:relative;padding-left:34px;font-size:.94rem;line-height:1.5;color:var(--color-muted);min-width:0}
+.guide li::before{content:counter(step,decimal-leading-zero);position:absolute;left:0;top:2px;font-family:var(--font-mono);font-size:.68rem;font-weight:600;letter-spacing:.06em;color:var(--color-accent)}
+.anim-actions{margin-top:auto;padding-top:18px}
+.anim-actions .prompt-action{min-height:40px;display:inline-flex;align-items:center;border:0;background:none;padding:0;border-bottom:1px solid currentColor;color:var(--color-accent);font-size:.77rem;font-weight:600;letter-spacing:.11em;text-transform:uppercase;white-space:nowrap;cursor:pointer}
+.anim-actions .prompt-action:hover{color:var(--color-ink)}
+
+@media(max-width:700px){
+  .page-head{grid-template-columns:minmax(0,1fr);gap:18px}
+  .page-head p:last-child{max-width:48ch}
+}
+@media(prefers-reduced-motion:reduce){
+  .anim-media video{animation:none}
+}

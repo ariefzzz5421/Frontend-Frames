@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#eeece7">
+  <meta name="description" content="Animation studies from the author's own shipped projects — an unmask shutter splash, a book-open page transition, and a video splash intro — each with steps and a copyable recreation brief.">
+  <title>Animation — Frontend Frames</title>
+  <script>
+    (() => {
+      let theme;
+      try { theme = localStorage.getItem('frontend-frames.theme'); } catch {}
+      if (theme !== 'dark' && theme !== 'light') theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = theme;
+      document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#1d1d21' : '#eeece7';
+    })();
+  </script>
+  <link rel="icon" href="../favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="../magazine.css">
+  <link rel="stylesheet" href="./animation.css">
+  <script src="../magazine.js" defer></script>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar" aria-label="Site navigation">
+      <a class="sidebar-brand" href="../" aria-label="Frontend Frames — home">
+        <svg class="brand-mark" viewBox="0 0 36 36" aria-hidden="true"><rect class="frame-back" x="3" y="3" width="21" height="21" rx="1"/><rect class="frame-front" x="12" y="12" width="21" height="21" rx="1"/><rect class="frame-dot" x="15.5" y="15.5" width="5" height="5"/></svg>
+        <span class="brand-name">Frontend Frames<span>Interface magazine</span></span>
+      </a>
+      <nav aria-label="Primary">
+        <div class="nav-group">
+          <p class="nav-label micro">Journal</p>
+          <a class="nav-item" href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1"/><rect x="13.5" y="3.5" width="7" height="7" rx="1"/><rect x="3.5" y="13.5" width="7" height="7" rx="1"/><rect x="13.5" y="13.5" width="7" height="7" rx="1"/></svg><span class="nav-name">Collection</span></a>
+          <a class="nav-item is-active" href="./" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10.2 9.4v5.2L14.8 12z"/></svg><span class="nav-name">Animation</span></a>
+        </div>
+        <div class="nav-group">
+          <p class="nav-label micro">Frames</p>
+          <a class="nav-item" href="../designs/saltwake/"><span class="nav-index">01</span><span class="nav-name">Saltwake</span></a>
+          <a class="nav-item" href="../designs/lumora/"><span class="nav-index">02</span><span class="nav-name">Lumora</span></a>
+          <a class="nav-item" href="../designs/phoenix-ignis/"><span class="nav-index">03</span><span class="nav-name">Phoenix Ignis</span></a>
+          <a class="nav-item" href="../designs/3d-portfolio/"><span class="nav-index">04</span><span class="nav-name">3D Portfolio</span></a>
+          <a class="nav-item" href="../designs/orvante/"><span class="nav-index">05</span><span class="nav-name">Orvante</span></a>
+          <a class="nav-item" href="../designs/leon-vasari/"><span class="nav-index">06</span><span class="nav-name">Leon Vasari</span></a>
+          <a class="nav-item" href="../designs/nature-portfolio/"><span class="nav-index">07</span><span class="nav-name">Nature Portfolio</span></a>
+          <a class="nav-item" href="../designs/ai-runtime/"><span class="nav-index">08</span><span class="nav-name">AI Runtime</span></a>
+        </div>
+        <div class="nav-group">
+          <p class="nav-label micro">Meta</p>
+          <a class="nav-item" href="https://github.com/ariefzzz5421/Frontend-Frames" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8.5 8-4 4 4 4M15.5 8l4 4-4 4"/></svg><span class="nav-name">Repository</span></a>
+          <a class="nav-item" href="https://ariefz.xyz/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.3 3.6 5.2 3.6 8.5s-1.2 6.2-3.6 8.5c-2.4-2.3-3.6-5.2-3.6-8.5s1.2-6.2 3.6-8.5Z"/></svg><span class="nav-name">ariefz.xyz</span></a>
+        </div>
+      </nav>
+      <div class="sidebar-foot">
+        <div class="theme-switch" role="group" aria-label="Color theme"><button type="button" data-theme-choice="light" aria-label="Light mode" title="Light mode" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg></button><button type="button" data-theme-choice="dark" aria-label="Dark mode" title="Dark mode" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.7 14.1A8.7 8.7 0 0 1 9.9 3.3 8.8 8.8 0 1 0 20.7 14.1Z"/></svg></button></div>
+        <span class="issue-mark micro">FF / 001</span>
+      </div>
+    </aside>
+    <div class="drawer-backdrop" id="drawer-backdrop"></div>
+
+    <div class="page">
+      <div class="topbar">
+        <button class="icon-btn" type="button" id="menu-button" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+        <a class="sidebar-brand" href="../" aria-label="Frontend Frames — home">
+          <svg class="brand-mark" viewBox="0 0 36 36" aria-hidden="true"><rect class="frame-back" x="3" y="3" width="21" height="21" rx="1"/><rect class="frame-front" x="12" y="12" width="21" height="21" rx="1"/><rect class="frame-dot" x="15.5" y="15.5" width="5" height="5"/></svg>
+          <span class="brand-name">Frontend Frames<span>Interface magazine</span></span>
+        </a>
+        <button class="icon-btn" type="button" id="theme-toggle-top" aria-label="Toggle color theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.7 14.1A8.7 8.7 0 0 1 9.9 3.3 8.8 8.8 0 1 0 20.7 14.1Z"/></svg></button>
+      </div>
+
+      <header class="shell" id="top">
+        <div class="utility micro">
+          <div class="utility-left"><span class="issue-mark">FF / 001</span><span>Independent interface journal</span></div>
+          <div class="utility-right"><span class="edition">Digital edition · 2026</span><a href="https://github.com/ariefzzz5421/Frontend-Frames" target="_blank" rel="noopener noreferrer">Repository ↗</a></div>
+        </div>
+      </header>
+
+      <main class="shell">
+        <div class="page-head">
+          <div><p class="section-no micro">03 / Motion studies</p><h1>Animation</h1></div>
+          <p>Motion studies from the author's own shipped projects — each one recorded live, broken into steps, and paired with a recreation brief you can copy and use.</p>
+        </div>
+
+        <section class="anim-grid" aria-label="Animation studies">
+          <article class="anim-card">
+            <div class="anim-media"><video autoplay muted loop playsinline preload="metadata" poster="../media/animation/unmask-shutter-poster.jpg" aria-label="Recording of the Unmask Shutter splash opening on the Godhong Teles storefront"><source src="../media/animation/unmask-shutter.mp4" type="video/mp4"></video></div>
+            <div class="anim-body">
+              <div class="anim-head"><span class="anim-no micro">A1</span><h2>Unmask Shutter</h2></div>
+              <p class="anim-source micro">Source · <a href="https://godhongg-teles.vercel.app" target="_blank" rel="noopener noreferrer">Godhong Teles ↗</a></p>
+              <ol class="guide">
+                <li>Cover the viewport with five vertical panels in the brand's darkest tone; centre the brand mark and name above them.</li>
+                <li>Hold the closed shutter for about a second while the page settles behind it.</li>
+                <li>Unmask in a stagger — odd panels slide up, even panels slide down, each offset by ~50 ms, all on cubic-bezier(0.76, 0, 0.24, 1) over ~0.68 s.</li>
+                <li>Fade the brand out on its own short keyframe as the panels start moving, so it never lingers and snaps away.</li>
+                <li>Ship a static twin of the closed shutter in the HTML so the first paint is already covered; remove it once the live shutter has painted.</li>
+                <li>Lock it to once per session with sessionStorage, hold scroll while it plays, and skip it entirely for prefers-reduced-motion.</li>
+              </ol>
+              <div class="anim-actions"><button class="prompt-action" type="button" data-prompt="../prompts/unmask-shutter.txt" data-title="Unmask Shutter" data-number="A1">View & copy brief ↗</button></div>
+            </div>
+          </article>
+
+          <article class="anim-card">
+            <div class="anim-media"><video autoplay muted loop playsinline preload="metadata" poster="../media/animation/book-open-poster.jpg" aria-label="Recording of the Book-Open page transition on Bound Ledger"><source src="../media/animation/book-open.mp4" type="video/mp4"></video></div>
+            <div class="anim-body">
+              <div class="anim-head"><span class="anim-no micro">A2</span><h2>Book-Open Transition</h2></div>
+              <p class="anim-source micro">Source · <a href="https://bound-ledger.vercel.app" target="_blank" rel="noopener noreferrer">Bound Ledger ↗</a></p>
+              <ol class="guide">
+                <li>Render the selected item as a poster cover, its artwork centred on the face — the cover is never blank.</li>
+                <li>Swing the cover open in 3D around its left edge: rotateY with transform-origin: left and perspective on the parent, over ~620 ms.</li>
+                <li>Fire the navigation mid-swing, while the cover still hides the page swap underneath.</li>
+                <li>On the destination page, mount a matching cover layer already held at the swing's end angle.</li>
+                <li>Settle that cover from the held angle down onto the content over ~480 ms, then remove it — two pages read as one physical book.</li>
+                <li>Animate transform only, and fall back to a plain navigation for prefers-reduced-motion.</li>
+              </ol>
+              <div class="anim-actions"><button class="prompt-action" type="button" data-prompt="../prompts/book-open.txt" data-title="Book-Open Transition" data-number="A2">View & copy brief ↗</button></div>
+            </div>
+          </article>
+
+          <article class="anim-card">
+            <div class="anim-media"><video autoplay muted loop playsinline preload="metadata" poster="../media/animation/splash-intro-poster.jpg" aria-label="Recording of the video splash intro on ariefz.xyz"><source src="../media/animation/splash-intro.mp4" type="video/mp4"></video></div>
+            <div class="anim-body">
+              <div class="anim-head"><span class="anim-no micro">A3</span><h2>Splash Intro</h2></div>
+              <p class="anim-source micro">Source · <a href="https://ariefz.xyz/" target="_blank" rel="noopener noreferrer">ariefz.xyz ↗</a></p>
+              <ol class="guide">
+                <li>Prepare a short brand video — the square mark animating in, roughly two seconds, silent.</li>
+                <li>Play it as a fixed, full-viewport splash above the homepage the moment the site opens.</li>
+                <li>When the video ends, fade the splash out and hand off to the homepage underneath — no hard cut.</li>
+                <li>Make it skippable: a click, tap, or key press dismisses it at once.</li>
+                <li>Show it once per session with sessionStorage; returning visitors land on the page directly.</li>
+                <li>Respect prefers-reduced-motion and slow connections — fall back to the static mark, or skip the splash.</li>
+              </ol>
+              <div class="anim-actions"><button class="prompt-action" type="button" data-prompt="../prompts/splash-intro.txt" data-title="Splash Intro" data-number="A3">View & copy brief ↗</button></div>
+            </div>
+          </article>
+        </section>
+      </main>
+
+      <footer class="foot shell micro"><span>© 2026 FRONTEND FRAMES · CURATED BY ARIEFZ</span><span><a href="https://motionsites.ai/" target="_blank" rel="noopener noreferrer">DESIGN REFERENCE: MOTIONSITES AI ↗</a> · <a href="https://ariefz.xyz/" target="_blank" rel="noopener noreferrer">ARIEFZ.XYZ ↗</a></span></footer>
+    </div>
+  </div>
+
+  <dialog class="prompt-dialog" id="prompt-dialog" aria-labelledby="prompt-title">
+    <div class="prompt-inner"><div class="prompt-head"><div><span class="micro" id="prompt-number">RECREATION BRIEF / A1</span><h2 id="prompt-title">Unmask Shutter</h2></div><button class="prompt-close" type="button" id="close-prompt" aria-label="Close brief">×</button></div><div class="prompt-body"><pre id="prompt-text">Loading brief…</pre></div><div class="prompt-foot"><p class="prompt-status" id="prompt-status" role="status">The recreation brief is shown above.</p><button class="copy-btn" type="button" id="copy-prompt" disabled>Copy brief</button></div></div>
+  </dialog>
+
+  <script>
+    (() => {
+      'use strict';
+      const button = document.getElementById('menu-button');
+      const backdrop = document.getElementById('drawer-backdrop');
+      const setOpen = open => {
+        if (open) document.body.dataset.drawer = 'open';
+        else delete document.body.dataset.drawer;
+        button?.setAttribute('aria-expanded', String(open));
+      };
+      button?.addEventListener('click', () => setOpen(document.body.dataset.drawer !== 'open'));
+      backdrop?.addEventListener('click', () => setOpen(false));
+      document.addEventListener('keydown', event => { if (event.key === 'Escape') setOpen(false); });
+      document.querySelectorAll('.sidebar a').forEach(link => link.addEventListener('click', () => setOpen(false)));
+      document.getElementById('theme-toggle-top')?.addEventListener('click', () => {
+        const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        document.querySelector('[data-theme-choice="' + next + '"]')?.click();
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+Create a short video splash intro that plays as a personal site's opening moment. This independently written recreation brief is part of Frontend Frames. Source: the author's own site, https://ariefz.xyz.
+
+
+Prepare a short, silent brand video: a square logo mark animating in — drawing, folding, or assembling itself — in roughly two seconds, on a background that matches the site's own opening background so the handoff is invisible. Export it as a compact MP4 (with a WebM twin if available), muted and small enough to start instantly; also export a poster frame of the finished mark.
+
+
+When the site opens, play the video inside a fixed, full-viewport splash layer above the homepage, which is already rendered underneath. The video autoplays muted and inline (autoplay, muted, playsinline) so mobile browsers allow it. When the video ends, fade the splash layer out over about 400 milliseconds and remove it, handing off to the homepage with no hard cut and no layout shift.
+
+
+Make the splash skippable from the first frame: any click, tap, or key press dismisses it immediately with the same fade. Show it once per browser session only, using a sessionStorage flag; returning visitors in the same session land on the homepage directly. If the video cannot load or the connection is slow, fall back to the static poster mark for a brief moment, or skip the splash altogether — never leave a black screen blocking the page.
+
+
+Respect prefers-reduced-motion by skipping the video and showing the static mark or nothing. Keep the splash layer's stacking above page content but below any modal dialogs, mark it aria-hidden, and keep the page's real heading and navigation reachable the moment the splash is gone.
+
+
+Use semantic HTML and a small vanilla JavaScript or framework component to manage playback, the session flag, and dismissal. Acceptance checks: the splash starts without a visible seam against the page background, it can be dismissed instantly at any point, it never plays twice in one session, the homepage is fully usable the moment it fades, and with JavaScript disabled or the video missing the site still opens straight onto the homepage.
