@@ -49,14 +49,14 @@
     nav a{position:relative;font:700 12.5px/1 var(--font-ui);letter-spacing:.17em;text-transform:uppercase;padding:6px 0;white-space:nowrap}
     nav a:hover{text-decoration:underline;text-underline-offset:6px}
     .collection{position:absolute;z-index:22;bottom:37px;right:5.4%;font:700 11px/1 var(--font-ui);letter-spacing:.12em;text-transform:uppercase;border-bottom:1px solid var(--ink);padding-bottom:5px}
-    .scene-hint{position:absolute;z-index:22;bottom:37px;left:6.6%;font:700 11px/1 var(--font-ui);letter-spacing:.12em;text-transform:uppercase}
+    .scene-hint{position:absolute;z-index:22;bottom:37px;left:6.6%;font:700 11px/1 var(--font-ui);letter-spacing:.12em;text-transform:uppercase;background:var(--paper);padding:7px 12px;border:1px solid var(--line);border-radius:999px}
     #shade{position:absolute;left:-12%;top:-12%;width:124%;height:124%;mix-blend-mode:multiply;opacity:.4;pointer-events:none;z-index:25;will-change:transform}
     #cur,#ping{position:fixed;left:0;top:0;z-index:50;pointer-events:none;border-radius:50%;display:none}
     .fine,.fine *{cursor:none!important}.fine #cur,.fine #ping{display:block}
     #cur{width:40px;height:40px;margin:-20px;border:5px solid var(--line)}
     #ping{width:40px;height:40px;margin:-20px;border:1.5px solid var(--line);opacity:0}
     .portrait .t1{left:60px;top:190px;width:680px}.portrait h1{font-size:98px}.portrait .t1 .eb{font-size:32px}.portrait .t1 .pill{font-size:26px;padding:27px 74px 22px}
-    .portrait .t2{left:64px;top:1036px;width:680px}.portrait h2{font-size:96px}.portrait .t2 p{font-size:21px}.portrait .t2 .pill{font-size:24px;padding:22px 52px 18px}.portrait #shade{opacity:.26}
+    .portrait .t2{left:64px;top:1012px;width:680px}.portrait h2{font-size:90px}.portrait .t2 p{font-size:21px;margin-top:14px}.portrait .t2 .pill{font-size:24px;padding:22px 52px 18px}.portrait .btnw{margin-top:20px}.portrait #shade{opacity:.26}
     @media(max-width:760px){.frame,.frame::after{border-radius:22px}.frame{inset:8px}.logo{top:25px;left:8%;font-size:22px}.logo svg{width:20px;height:23px}nav{right:8%;top:29px;gap:14px}nav a{font-size:9.5px;letter-spacing:.08em}nav a:nth-child(n+3){display:none}.collection{right:8%;bottom:30px;font-size:9px}.scene-hint{left:8%;bottom:30px;font-size:9px}}
     @media(prefers-reduced-motion:reduce){.pill{transition:none}}
   </style>
@@ -102,6 +102,9 @@
       function go(to){if(Math.abs(to-pTo)<.01)return;pFrom=p;pTo=to;pT0=performance.now();hint.textContent=to?'Scroll up to return':'Scroll or select “Set sail”'}
       document.querySelectorAll('[data-go]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();go(Number(a.dataset.go))}));
       frame.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)<8||performance.now()<locked)return;go(e.deltaY>0?1:0);locked=performance.now()+1200},{passive:true});
+      let tsX=0,tsY=0;
+      frame.addEventListener('touchstart',e=>{const t=e.touches[0];tsX=t.clientX;tsY=t.clientY},{passive:true});
+      frame.addEventListener('touchend',e=>{const t=e.changedTouches[0],dx=t.clientX-tsX,dy=t.clientY-tsY;if(Math.abs(dy)>48&&Math.abs(dy)>Math.abs(dx))go(dy<0?1:0)},{passive:true});
       addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='PageDown')go(1);if(e.key==='ArrowUp'||e.key==='PageUp')go(0)});
       const ctx=shade.getContext('2d');ctx.scale(.5,.5);ctx.fillStyle='#fff';ctx.fillRect(0,0,128,72);ctx.strokeStyle='rgba(120,114,96,.9)';ctx.lineCap='round';for(const [x0,y0,x1,y1,w] of [[-10,26,38,-8,8],[-8,46,58,-2,5],[-10,62,74,6,4],[14,78,96,16,4],[40,82,118,22,3],[78,80,140,34,5],[-12,74,22,56,6]]){ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(x0,y0);ctx.quadraticCurveTo((x0+x1)/2+6,(y0+y1)/2+8,x1,y1);ctx.stroke()}
       const fine=matchMedia('(hover:hover) and (pointer:fine)').matches,cur=document.getElementById('cur'),ping=document.getElementById('ping');let mx=-100,my=-100,cx=-100,cy=-100,down=false,pingAt=0,px=0,py=0;
